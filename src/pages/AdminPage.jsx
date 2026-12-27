@@ -50,7 +50,7 @@ export default function AdminPage({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Operations Console</p>
@@ -58,18 +58,18 @@ export default function AdminPage({
             Sweets City <span className="italic font-medium text-[var(--primary)]">Admin Panel</span>
           </h1>
         </div>
-        <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-full border border-[var(--bg-tint)] shadow-sm">
+        <div className="flex overflow-x-auto no-scrollbar gap-1.5 bg-white p-1.5 rounded-full border border-[var(--bg-tint)] shadow-sm w-full sm:w-auto">
           {[
             { id: 'overview', label: 'Overview', icon: BarChart3 },
             { id: 'orders', label: 'Orders', icon: ShoppingBag },
             { id: 'menu', label: 'Menu CRUD', icon: Cake },
-            { id: 'custom', label: 'Custom Quotes', icon: Sparkles },
+            { id: 'custom', label: 'Quotes', icon: Sparkles },
             { id: 'themes', label: 'Themes', icon: Palette },
           ].map((item) => (
             <button
               key={item.id}
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition ${
                 tab === item.id
                   ? 'bg-[var(--primary)] text-white'
                   : 'text-[var(--ink)] hover:bg-[var(--bg-tint)]'
@@ -82,52 +82,52 @@ export default function AdminPage({
       </div>
 
       {/* KPI Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
           { label: 'Weekly Revenue', value: '$18,520', change: '+22.4%', icon: TrendingUp },
           { label: 'Active Orders', value: orders.length, change: '3 baking now', icon: Package },
           { label: 'Menu Items', value: products.length, change: `${products.filter((p) => p.active).length} live`, icon: Cake },
           { label: 'Avg. Rating', value: '4.92', change: '12.4k reviews', icon: CheckCircle2 },
         ].map((kpi, i) => (
-          <div key={i} className="bg-white rounded-3xl p-5 shadow-warm border border-[var(--bg-tint)]">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium text-[#7D6B65]">{kpi.label}</span>
-              <span className="w-8 h-8 rounded-full bg-[var(--bg-tint)] text-[var(--primary)] flex items-center justify-center">
-                <kpi.icon className="w-4 h-4" />
+          <div key={i} className="bg-white rounded-3xl p-4 sm:p-5 shadow-warm border border-[var(--bg-tint)]">
+            <div className="flex items-center justify-between mb-2.5 sm:mb-3 gap-1">
+              <span className="text-[11px] sm:text-xs font-medium text-[#7D6B65] truncate">{kpi.label}</span>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--bg-tint)] text-[var(--primary)] flex items-center justify-center shrink-0">
+                <kpi.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
             </div>
-            <div className="font-serif text-3xl font-bold">{kpi.value}</div>
-            <span className="text-[11px] font-semibold text-matcha">{kpi.change}</span>
+            <div className="font-serif text-2xl sm:text-3xl font-bold">{kpi.value}</div>
+            <span className="text-[10px] sm:text-[11px] font-semibold text-matcha">{kpi.change}</span>
           </div>
         ))}
       </div>
 
       {/* Overview Chart */}
       {tab === 'overview' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)]">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="font-serif text-xl font-bold">Weekly Revenue</h3>
-              <span className="text-xs px-3 py-1 rounded-full bg-sage text-matcha font-semibold">Live Demo Data</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <div className="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)]">
+            <div className="flex items-center justify-between mb-5 sm:mb-6 gap-2">
+              <h3 className="font-serif text-lg sm:text-xl font-bold">Weekly Revenue</h3>
+              <span className="text-[11px] px-3 py-1 rounded-full bg-sage text-matcha font-semibold shrink-0">Live Demo Data</span>
             </div>
-            <div className="flex items-end justify-between gap-3 h-52 pt-4">
+            <div className="flex items-end justify-between gap-2 sm:gap-3 h-44 sm:h-52 pt-4">
               {REVENUE_SERIES.map((d) => {
                 const pct = Math.round((d.value / maxRev) * 100);
                 return (
-                  <div key={d.day} className="flex-1 flex flex-col items-center gap-2 h-full justify-end">
-                    <span className="text-[10px] font-semibold text-[#6C5A55]">${(d.value / 1000).toFixed(1)}k</span>
+                  <div key={d.day} className="flex-1 flex flex-col items-center gap-1.5 sm:gap-2 h-full justify-end">
+                    <span className="text-[9px] sm:text-[10px] font-semibold text-[#6C5A55]">${(d.value / 1000).toFixed(1)}k</span>
                     <div
                       className="w-full rounded-t-xl bg-gradient-to-t from-[var(--primary)] to-blushDeep transition-all duration-500"
                       style={{ height: `${pct}%` }}
                     />
-                    <span className="text-xs font-medium text-[#6C5A55]">{d.day}</span>
+                    <span className="text-[10px] sm:text-xs font-medium text-[#6C5A55]">{d.day}</span>
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-roast text-white rounded-3xl p-6 shadow-warmLg space-y-4">
+          <div className="lg:col-span-4 bg-roast text-white rounded-3xl p-5 sm:p-6 shadow-warmLg space-y-4">
             <h3 className="font-serif text-xl font-bold text-white">Kitchen Highlights</h3>
             <p className="text-xs text-[#D3C3B8]">Today’s dispatch targets and chilled delivery health.</p>
             <div className="space-y-3 pt-2 text-sm">
@@ -150,9 +150,12 @@ export default function AdminPage({
 
       {/* Orders Table */}
       {tab === 'orders' && (
-        <div className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] overflow-x-auto">
-          <h3 className="font-serif text-xl font-bold mb-4">Orders Management</h3>
-          <table className="w-full text-sm text-left">
+        <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] overflow-x-auto">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-serif text-xl font-bold">Orders Management</h3>
+            <span className="text-[11px] text-[#8B7872] sm:hidden">Swipe →</span>
+          </div>
+          <table className="w-full min-w-[600px] text-sm text-left">
             <thead className="text-xs uppercase text-[#8B7872] border-b border-[var(--bg-tint)]">
               <tr>
                 <th className="py-3 pr-4">Order ID</th>
@@ -175,7 +178,7 @@ export default function AdminPage({
                     <select
                       value={o.status}
                       onChange={(e) => onUpdateOrderStatus(o.id, e.target.value)}
-                      className="text-xs rounded-full px-3 py-1 border border-[var(--bg-tint)] bg-[var(--bg-canvas)] font-semibold"
+                      className="text-xs rounded-full px-3 py-1.5 border border-[var(--bg-tint)] bg-[var(--bg-canvas)] font-semibold"
                     >
                       {['Confirmed', 'Baking', 'Out for Delivery', 'Delivered'].map((st) => (
                         <option key={st}>{st}</option>
@@ -191,28 +194,28 @@ export default function AdminPage({
 
       {/* Menu CRUD */}
       {tab === 'menu' && (
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           <form
             onSubmit={handleCreateProduct}
-            className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] grid grid-cols-1 sm:grid-cols-4 gap-3 items-center"
+            className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] grid grid-cols-1 sm:grid-cols-4 gap-3 items-center"
           >
             <input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="New cake name..."
-              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             />
             <input
               type="number"
               value={newPrice}
               onChange={(e) => setNewPrice(e.target.value)}
               placeholder="Price ($)"
-              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             />
             <select
               value={newCat}
               onChange={(e) => setNewCat(e.target.value)}
-              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+              className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             >
               <option value="birthday">Birthday</option>
               <option value="wedding">Wedding</option>
@@ -222,7 +225,7 @@ export default function AdminPage({
             </select>
             <button
               type="submit"
-              className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] text-white py-2.5 text-sm font-semibold shadow-roseGlow"
+              className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] text-white py-3 text-sm font-semibold shadow-roseGlow"
             >
               <Plus className="w-4 h-4" /> Add Product
             </button>
@@ -238,7 +241,7 @@ export default function AdminPage({
                 </div>
                 <button
                   onClick={() => onToggleProduct(p.id)}
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold ${
+                  className={`px-3 py-1.5 rounded-full text-[10px] font-bold shrink-0 ${
                     p.active ? 'bg-sage text-matcha' : 'bg-[var(--bg-tint)] text-[#7D6B65]'
                   }`}
                 >
@@ -254,10 +257,10 @@ export default function AdminPage({
       {tab === 'custom' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {CUSTOM_REQUESTS.map((req) => (
-            <div key={req.id} className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] space-y-2">
-              <div className="flex items-center justify-between">
+            <div key={req.id} className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] space-y-2">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[var(--primary)]">{req.id} • {req.date}</span>
-                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--bg-tint)] text-[var(--wine)]">
+                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-[var(--bg-tint)] text-[var(--wine)] shrink-0">
                   {req.status}
                 </span>
               </div>
@@ -277,7 +280,7 @@ export default function AdminPage({
             <button
               key={p.id}
               onClick={() => onSetTheme(p.id)}
-              className={`bg-white rounded-3xl p-6 border text-left transition ${
+              className={`bg-white rounded-3xl p-5 sm:p-6 border text-left transition ${
                 theme === p.id ? 'border-[var(--primary)] ring-2 ring-[var(--primary)]/25 shadow-warm' : 'border-[var(--bg-tint)]'
               }`}
             >
