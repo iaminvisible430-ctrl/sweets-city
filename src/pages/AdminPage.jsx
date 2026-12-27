@@ -11,6 +11,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { CUSTOM_REQUESTS, REVENUE_SERIES, THEME_PALETTES, CDN_IMAGES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function AdminPage({
   products,
@@ -21,6 +22,7 @@ export default function AdminPage({
   theme,
   onSetTheme,
 }) {
+  const { t } = useLanguage();
   const [tab, setTab] = useState('overview');
   const [newName, setNewName] = useState('');
   const [newPrice, setNewPrice] = useState('');
@@ -53,18 +55,19 @@ export default function AdminPage({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Operations Console</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">{t.admin.eyebrow}</p>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold">
-            Sweets City <span className="italic font-medium text-[var(--primary)]">Admin Panel</span>
+            {t.admin.title}{' '}
+            <span className="italic font-medium text-[var(--primary)]">{t.admin.titleItalic}</span>
           </h1>
         </div>
         <div className="flex overflow-x-auto no-scrollbar gap-1.5 bg-white p-1.5 rounded-full border border-[var(--bg-tint)] shadow-sm w-full sm:w-auto">
           {[
-            { id: 'overview', label: 'Overview', icon: BarChart3 },
-            { id: 'orders', label: 'Orders', icon: ShoppingBag },
-            { id: 'menu', label: 'Menu CRUD', icon: Cake },
-            { id: 'custom', label: 'Quotes', icon: Sparkles },
-            { id: 'themes', label: 'Themes', icon: Palette },
+            { id: 'overview', label: t.admin.tabs.overview, icon: BarChart3 },
+            { id: 'orders', label: t.admin.tabs.orders, icon: ShoppingBag },
+            { id: 'menu', label: t.admin.tabs.menu, icon: Cake },
+            { id: 'custom', label: t.admin.tabs.custom, icon: Sparkles },
+            { id: 'themes', label: t.admin.tabs.themes, icon: Palette },
           ].map((item) => (
             <button
               key={item.id}
@@ -84,10 +87,10 @@ export default function AdminPage({
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
-          { label: 'Weekly Revenue', value: '$18,520', change: '+22.4%', icon: TrendingUp },
-          { label: 'Active Orders', value: orders.length, change: '3 baking now', icon: Package },
-          { label: 'Menu Items', value: products.length, change: `${products.filter((p) => p.active).length} live`, icon: Cake },
-          { label: 'Avg. Rating', value: '4.92', change: '12.4k reviews', icon: CheckCircle2 },
+          { label: t.admin.kpis.revenue, value: '$18,520', change: '+22.4%', icon: TrendingUp },
+          { label: t.admin.kpis.orders, value: orders.length, change: t.admin.kpis.ordersSub, icon: Package },
+          { label: t.admin.kpis.menu, value: products.length, change: `${products.filter((p) => p.active).length} ${t.admin.kpis.live}`, icon: Cake },
+          { label: t.admin.kpis.rating, value: '4.92', change: t.admin.kpis.reviews, icon: CheckCircle2 },
         ].map((kpi, i) => (
           <div key={i} className="bg-white rounded-3xl p-4 sm:p-5 shadow-warm border border-[var(--bg-tint)]">
             <div className="flex items-center justify-between mb-2.5 sm:mb-3 gap-1">
@@ -107,8 +110,8 @@ export default function AdminPage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           <div className="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)]">
             <div className="flex items-center justify-between mb-5 sm:mb-6 gap-2">
-              <h3 className="font-serif text-lg sm:text-xl font-bold">Weekly Revenue</h3>
-              <span className="text-[11px] px-3 py-1 rounded-full bg-sage text-matcha font-semibold shrink-0">Live Demo Data</span>
+              <h3 className="font-serif text-lg sm:text-xl font-bold">{t.admin.weeklyRevenue}</h3>
+              <span className="text-[11px] px-3 py-1 rounded-full bg-sage text-matcha font-semibold shrink-0">{t.admin.demoData}</span>
             </div>
             <div className="flex items-end justify-between gap-2 sm:gap-3 h-44 sm:h-52 pt-4">
               {REVENUE_SERIES.map((d) => {
@@ -128,20 +131,20 @@ export default function AdminPage({
           </div>
 
           <div className="lg:col-span-4 bg-roast text-white rounded-3xl p-5 sm:p-6 shadow-warmLg space-y-4">
-            <h3 className="font-serif text-xl font-bold text-white">Kitchen Highlights</h3>
-            <p className="text-xs text-[#D3C3B8]">Today’s dispatch targets and chilled delivery health.</p>
+            <h3 className="font-serif text-xl font-bold text-white">{t.admin.highlights}</h3>
+            <p className="text-xs text-[#D3C3B8]">{t.admin.highlightsDesc}</p>
             <div className="space-y-3 pt-2 text-sm">
               <div className="p-3.5 rounded-2xl bg-white/10 flex justify-between">
-                <span>On-Time Rate</span>
+                <span>{t.admin.onTime}</span>
                 <span className="font-bold text-caramel">99.2%</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white/10 flex justify-between">
-                <span>Chilled Van Temp</span>
+                <span>{t.admin.vanTemp}</span>
                 <span className="font-bold text-caramel">4.0 °C</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-white/10 flex justify-between">
-                <span>Custom Quotes Queue</span>
-                <span className="font-bold text-caramel">{CUSTOM_REQUESTS.length} open</span>
+                <span>{t.admin.quotesQueue}</span>
+                <span className="font-bold text-caramel">{CUSTOM_REQUESTS.length} {t.admin.open}</span>
               </div>
             </div>
           </div>
@@ -152,18 +155,18 @@ export default function AdminPage({
       {tab === 'orders' && (
         <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] overflow-x-auto">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-serif text-xl font-bold">Orders Management</h3>
-            <span className="text-[11px] text-[#8B7872] sm:hidden">Swipe →</span>
+            <h3 className="font-serif text-xl font-bold">{t.admin.ordersMgmt}</h3>
+            <span className="text-[11px] text-[#8B7872] sm:hidden">{t.admin.swipe}</span>
           </div>
           <table className="w-full min-w-[600px] text-sm text-left">
             <thead className="text-xs uppercase text-[#8B7872] border-b border-[var(--bg-tint)]">
               <tr>
-                <th className="py-3 pr-4">Order ID</th>
-                <th className="py-3 pr-4">Customer</th>
-                <th className="py-3 pr-4">Item</th>
-                <th className="py-3 pr-4">Slot</th>
-                <th className="py-3 pr-4">Total</th>
-                <th className="py-3">Status</th>
+                <th className="py-3 pr-4">{t.admin.cols.id}</th>
+                <th className="py-3 pr-4">{t.admin.cols.customer}</th>
+                <th className="py-3 pr-4">{t.admin.cols.item}</th>
+                <th className="py-3 pr-4">{t.admin.cols.slot}</th>
+                <th className="py-3 pr-4">{t.admin.cols.total}</th>
+                <th className="py-3">{t.admin.cols.status}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--bg-tint)]/70">
@@ -202,14 +205,14 @@ export default function AdminPage({
             <input
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              placeholder="New cake name..."
+              placeholder={t.admin.newCakeName}
               className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             />
             <input
               type="number"
               value={newPrice}
               onChange={(e) => setNewPrice(e.target.value)}
-              placeholder="Price ($)"
+              placeholder={t.admin.pricePlaceholder}
               className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             />
             <select
@@ -227,7 +230,7 @@ export default function AdminPage({
               type="submit"
               className="btn-shimmer inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] text-white py-3 text-sm font-semibold shadow-roseGlow"
             >
-              <Plus className="w-4 h-4" /> Add Product
+              <Plus className="w-4 h-4" /> {t.admin.addProduct}
             </button>
           </form>
 
@@ -267,7 +270,7 @@ export default function AdminPage({
               <h4 className="font-serif text-xl font-bold">{req.client}</h4>
               <p className="text-xs font-semibold text-[#5C4B46]">{req.occasion}</p>
               <p className="text-xs text-[#7D6B65]">{req.spec}</p>
-              <p className="font-bold text-lg text-[var(--primary)] pt-2">Quote: ${req.quote}</p>
+              <p className="font-bold text-lg text-[var(--primary)] pt-2">{t.admin.quote}: ${req.quote}</p>
             </div>
           ))}
         </div>
