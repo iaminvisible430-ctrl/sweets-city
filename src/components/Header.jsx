@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   CakeSlice,
+  Globe,
   Home,
   LayoutDashboard,
   Menu,
@@ -11,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { THEME_PALETTES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Header({
   activePage,
@@ -23,12 +25,13 @@ export default function Header({
   onSetTheme,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, setLang, toggleLang, t } = useLanguage();
 
   const navItems = [
-    { id: 'home', label: 'Home', shortLabel: 'Home', icon: Home },
-    { id: 'order', label: 'Order & Checkout', shortLabel: 'Order', icon: ShoppingBag },
-    { id: 'onboarding', label: 'Onboarding', shortLabel: 'Setup', icon: User },
-    { id: 'admin', label: 'Admin Panel', shortLabel: 'Admin', icon: LayoutDashboard },
+    { id: 'home', label: t.nav.home, shortLabel: t.nav.homeShort, icon: Home },
+    { id: 'order', label: t.nav.order, shortLabel: t.nav.orderShort, icon: ShoppingBag },
+    { id: 'onboarding', label: t.nav.onboarding, shortLabel: t.nav.onboardingShort, icon: User },
+    { id: 'admin', label: t.nav.admin, shortLabel: t.nav.adminShort, icon: LayoutDashboard },
   ];
 
   const handleNavClick = (id) => {
@@ -44,8 +47,9 @@ export default function Header({
           <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
             <Sparkles className="w-3.5 h-3.5 text-caramel shrink-0" />
             <span>
-              Free chilled delivery over $60 · Code{' '}
-              <strong className="text-blushDeep font-semibold">SWEET20</strong> for 20% off
+              {t.announcement.prefix}{' '}
+              <strong className="text-blushDeep font-semibold">SWEET20</strong>{' '}
+              {t.announcement.suffix}
             </span>
           </span>
         </div>
@@ -62,7 +66,8 @@ export default function Header({
                 <CakeSlice className="w-5 h-5" />
               </span>
               <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight">
-                Sweets <span className="italic font-medium text-[var(--primary)]">City</span>
+                {t.brand.first}{' '}
+                <span className="italic font-medium text-[var(--primary)]">{t.brand.second}</span>
               </span>
             </button>
 
@@ -84,7 +89,17 @@ export default function Header({
             </nav>
 
             {/* Right Utilities */}
-            <div className="flex items-center gap-1 sm:gap-2.5">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button
+                onClick={toggleLang}
+                title="Switch Language (English / বাংলা)"
+                aria-label="Switch Language"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full border border-[var(--bg-tint)] bg-white text-xs font-semibold hover:shadow-sm transition shrink-0"
+              >
+                <Globe className="w-3.5 h-3.5 text-[var(--primary)]" />
+                <span>{lang === 'en' ? 'বাংলা' : 'EN'}</span>
+              </button>
+
               <button
                 onClick={onCycleTheme}
                 title={`Theme: ${theme} (click to switch)`}
@@ -104,7 +119,7 @@ export default function Header({
 
               <button
                 onClick={() => handleNavClick('onboarding')}
-                aria-label="Onboarding"
+                aria-label={t.nav.onboarding}
                 className="hidden sm:flex w-9 h-9 items-center justify-center rounded-full hover:bg-[var(--bg-tint)] transition"
               >
                 <User className="w-4 h-4" />
@@ -133,9 +148,9 @@ export default function Header({
 
               <button
                 onClick={() => handleNavClick('order')}
-                className="btn-shimmer hidden sm:inline-flex items-center px-5 py-2 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow transition"
+                className="btn-shimmer hidden lg:inline-flex items-center px-5 py-2 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow transition"
               >
-                Order Now
+                {t.nav.orderNow}
               </button>
             </div>
           </div>
@@ -165,7 +180,35 @@ export default function Header({
 
               <div className="pt-2 border-t border-[var(--bg-tint)]">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8B7872] mb-2">
-                  Theme Palette
+                  {t.nav.language}
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setLang('en')}
+                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${
+                      lang === 'en'
+                        ? 'border-[var(--primary)] bg-[var(--bg-tint)]/50 text-[var(--primary)]'
+                        : 'border-[var(--bg-tint)] bg-white'
+                    }`}
+                  >
+                    English (EN)
+                  </button>
+                  <button
+                    onClick={() => setLang('bn')}
+                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${
+                      lang === 'bn'
+                        ? 'border-[var(--primary)] bg-[var(--bg-tint)]/50 text-[var(--primary)]'
+                        : 'border-[var(--bg-tint)] bg-white'
+                    }`}
+                  >
+                    বাংলা (BN)
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-[var(--bg-tint)]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8B7872] mb-2">
+                  {t.nav.themePalette}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   {THEME_PALETTES.map((p) => (
@@ -234,7 +277,7 @@ export default function Header({
                 </span>
               )}
             </span>
-            <span>Box</span>
+            <span>{t.nav.box}</span>
           </button>
         </div>
       </nav>
