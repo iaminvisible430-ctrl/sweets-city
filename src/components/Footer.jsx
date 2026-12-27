@@ -1,8 +1,10 @@
 import React from 'react';
 import { CakeSlice, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { CDN_IMAGES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Footer({ onNavigate }) {
+  const { t, fmt } = useLanguage();
   const gallery = [
     CDN_IMAGES.heroCake,
     CDN_IMAGES.chocolateGanache,
@@ -21,11 +23,11 @@ export default function Footer({ onNavigate }) {
               <CakeSlice className="w-5 h-5" />
             </span>
             <span className="font-serif text-2xl font-bold">
-              Sweets <span className="italic font-normal text-caramel">City</span>
+              {t.brand.first} <span className="italic font-normal text-caramel">{t.brand.second}</span>
             </span>
           </div>
           <p className="text-sm text-[#D3C3B8] leading-relaxed mb-5">
-            Handcrafted celebration cakes & modern bakery SaaS—designed from 26 curated patisserie references for unforgettable moments.
+            {t.footer.desc}
           </p>
           <div className="flex flex-wrap items-center gap-2 text-xs text-caramel">
             <span className="px-2.5 py-1 rounded-full border border-white/15 bg-white/5">Visa</span>
@@ -35,17 +37,17 @@ export default function Footer({ onNavigate }) {
         </div>
 
         <div>
-          <h4 className="font-serif text-lg font-semibold mb-4 text-white">Explore</h4>
+          <h4 className="font-serif text-lg font-semibold mb-4 text-white">{t.footer.explore}</h4>
           <ul className="space-y-2.5 text-sm text-[#D3C3B8]">
-            <li><button onClick={() => onNavigate('home')} className="hover:text-white transition">Storefront Home</button></li>
-            <li><button onClick={() => onNavigate('order')} className="hover:text-white transition">Order & Delivery Checkout</button></li>
-            <li><button onClick={() => onNavigate('onboarding')} className="hover:text-white transition">Bakery SaaS Onboarding</button></li>
-            <li><button onClick={() => onNavigate('admin')} className="hover:text-white transition">Admin Operations Panel</button></li>
+            <li><button onClick={() => onNavigate('home')} className="hover:text-white transition">{t.footer.linkHome}</button></li>
+            <li><button onClick={() => onNavigate('order')} className="hover:text-white transition">{t.footer.linkOrder}</button></li>
+            <li><button onClick={() => onNavigate('onboarding')} className="hover:text-white transition">{t.footer.linkOnboarding}</button></li>
+            <li><button onClick={() => onNavigate('admin')} className="hover:text-white transition">{t.footer.linkAdmin}</button></li>
           </ul>
         </div>
 
         <div>
-          <h4 className="font-serif text-lg font-semibold mb-4 text-white">Patisserie Desk</h4>
+          <h4 className="font-serif text-lg font-semibold mb-4 text-white">{t.footer.desk}</h4>
           <ul className="space-y-3 text-sm text-[#D3C3B8]">
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-caramel shrink-0 mt-0.5" />
@@ -64,7 +66,7 @@ export default function Footer({ onNavigate }) {
 
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-serif text-lg font-semibold text-white">Instagram</h4>
+            <h4 className="font-serif text-lg font-semibold text-white">{t.footer.instagram}</h4>
             <Instagram className="w-4 h-4 text-caramel" />
           </div>
           <div className="grid grid-cols-3 gap-2">
@@ -83,8 +85,8 @@ export default function Footer({ onNavigate }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-[#BCA99E]">
-        <span>© {new Date().getFullYear()} Sweets City Patisserie & SaaS. All rights reserved.</span>
-        <span>Built with Vercel-ready React + Vite + Tailwind architecture</span>
+        <span>{fmt(t.footer.rights, { year: new Date().getFullYear() })}</span>
+        <span>{t.footer.built}</span>
       </div>
     </footer>
   );
