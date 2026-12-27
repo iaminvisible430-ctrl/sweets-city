@@ -13,8 +13,8 @@ export default function Footer({ onNavigate }) {
   ];
 
   return (
-    <footer className="bg-roast text-[#F4EAE3] mt-20 wave-top pt-20 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <footer className="bg-roast text-[#F4EAE3] mt-14 sm:mt-20 wave-top pt-16 sm:pt-20 pb-24 md:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
             <span className="w-9 h-9 rounded-full bg-[var(--primary)] text-white flex items-center justify-center">
@@ -27,7 +27,7 @@ export default function Footer({ onNavigate }) {
           <p className="text-sm text-[#D3C3B8] leading-relaxed mb-5">
             Handcrafted celebration cakes & modern bakery SaaS—designed from 26 curated patisserie references for unforgettable moments.
           </p>
-          <div className="flex items-center gap-2 text-xs text-caramel">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-caramel">
             <span className="px-2.5 py-1 rounded-full border border-white/15 bg-white/5">Visa</span>
             <span className="px-2.5 py-1 rounded-full border border-white/15 bg-white/5">Mastercard</span>
             <span className="px-2.5 py-1 rounded-full border border-white/15 bg-white/5">Apple Pay</span>
@@ -82,7 +82,7 @@ export default function Footer({ onNavigate }) {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#BCA99E]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-[#BCA99E]">
         <span>© {new Date().getFullYear()} Sweets City Patisserie & SaaS. All rights reserved.</span>
         <span>Built with Vercel-ready React + Vite + Tailwind architecture</span>
       </div>
