@@ -10,8 +10,10 @@ import OnboardingPage from './pages/OnboardingPage';
 import PurchaseCompletePage from './pages/PurchaseCompletePage';
 import AdminPage from './pages/AdminPage';
 import { INITIAL_ORDERS, INITIAL_PRODUCTS, THEME_PALETTES } from './data/mockData';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
-export default function App() {
+function AppShell() {
+  const { t } = useLanguage();
   const [activePage, setActivePage] = useState('home');
   const [loadingRoute, setLoadingRoute] = useState(false);
   const [theme, setTheme] = useState('blush');
@@ -48,7 +50,7 @@ export default function App() {
   };
 
   const handleCycleTheme = () => {
-    const ids = THEME_PALETTES.map((t) => t.id);
+    const ids = THEME_PALETTES.map((p) => p.id);
     const next = ids[(ids.indexOf(theme) + 1) % ids.length];
     setTheme(next);
   };
@@ -141,7 +143,7 @@ export default function App() {
                 setSearchQuery(e.target.value);
                 if (activePage !== 'home') setActivePage('home');
               }}
-              placeholder="Search cakes, flavors, macarons..."
+              placeholder={t.nav.searchPlaceholder}
               className="flex-1 text-sm focus:outline-none min-w-0"
             />
             <button onClick={() => setSearchOpen(false)} className="p-2 rounded-full hover:bg-[var(--bg-tint)] shrink-0">
@@ -203,5 +205,13 @@ export default function App() {
         }}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }
