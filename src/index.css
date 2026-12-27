@@ -43,9 +43,16 @@
   --wine: #4A1C24;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--ink);
+  overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
@@ -84,5 +91,24 @@ body {
 }
 
 .wave-top {
-  clip-path: polygon(0 28px, 12% 10px, 28% 24px, 46% 6px, 64% 22px, 82% 8px, 100% 24px, 100% 100%, 0 100%);
+  clip-path: polygon(0 18px, 14% 6px, 32% 16px, 50% 4px, 68% 15px, 86% 6px, 100% 16px, 100% 100%, 0 100%);
+}
+
+@media (min-width: 640px) {
+  .wave-top {
+    clip-path: polygon(0 28px, 12% 10px, 28% 24px, 46% 6px, 64% 22px, 82% 8px, 100% 24px, 100% 100%, 0 100%);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
