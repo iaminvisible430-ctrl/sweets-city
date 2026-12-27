@@ -20,6 +20,7 @@ import {
   TESTIMONIALS,
   TRENDING_STYLES,
 } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HomePage({
   products,
@@ -29,6 +30,7 @@ export default function HomePage({
   onNavigate,
   searchQuery,
 }) {
+  const { t, fmt } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -38,7 +40,7 @@ export default function HomePage({
   const [cakeFlavor, setCakeFlavor] = useState('Vanilla Bean');
   const [cakeFilling, setCakeFilling] = useState('Raspberry Compote');
   const [frostingColor, setFrostingColor] = useState('#FBE8EA');
-  const [topperText, setTopperText] = useState('Happy Birthday!');
+  const [topperText, setTopperText] = useState('');
 
   const sizePriceMap = {
     '4" Bento (2 slices)': 28,
@@ -66,9 +68,13 @@ export default function HomePage({
       name: `Custom ${cakeFlavor} Cake`,
       price: customPrice,
       image: CDN_IMAGES.heroCake,
-      note: `${cakeSize} • ${cakeFilling} • "${topperText || 'No message'}"`,
+      note: `${cakeSize} • ${cakeFilling} • "${topperText || t.sections.pipedPlaceholder}"`,
     });
   };
+
+  const trustIcons = [Leaf, Award, Truck, ShieldCheck];
+  const stepIcons = [Sparkles, CalendarClock, Truck];
+  const kpiNums = ['12+', '12k+', '140+'];
 
   return (
     <div className="space-y-14 sm:space-y-20 pb-8">
@@ -79,15 +85,16 @@ export default function HomePage({
           <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[var(--bg-tint)] shadow-sm text-[11px] sm:text-xs font-semibold tracking-wide text-[var(--primary)]">
               <Sparkles className="w-3.5 h-3.5" />
-              Sweets City Patisserie &amp; SaaS Platform
+              {t.hero.badge}
             </span>
 
-            <h1 className="font-serif text-[2.25rem] sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
-              Delicious Cakes for Every <span className="italic font-medium text-[var(--primary)]">Celebration</span>
+            <h1 className="font-serif text-[2.25rem] sm:text-5xl lg:text-6xl font-bold leading-[1.15] tracking-tight">
+              {t.hero.titleStart}{' '}
+              <span className="italic font-medium text-[var(--primary)]">{t.hero.titleItalic}</span>
             </h1>
 
             <p className="text-sm sm:text-lg text-[#6C5A55] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Handcrafted daily with Belgian chocolate, farm-fresh cream, and botanical infusions—paired with a seamless custom cake builder and live bakery operations suite.
+              {t.hero.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
@@ -95,13 +102,13 @@ export default function HomePage({
                 onClick={() => onNavigate('order')}
                 className="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold shadow-roseGlow transition"
               >
-                Order Fresh Today
+                {t.hero.ctaPrimary}
               </button>
               <a
                 href="#custom-builder"
                 className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full border-2 border-[var(--ink)]/15 hover:border-[var(--primary)] bg-white/80 font-semibold transition"
               >
-                Custom Cake Builder
+                {t.hero.ctaSecondary}
               </a>
             </div>
 
@@ -119,9 +126,9 @@ export default function HomePage({
               </div>
               <div className="text-xs text-left">
                 <div className="flex items-center gap-1 font-bold">
-                  <Star className="w-3.5 h-3.5 fill-caramel text-caramel" /> 4.9 Rating
+                  <Star className="w-3.5 h-3.5 fill-caramel text-caramel" /> {t.hero.rating}
                 </div>
-                <span className="text-[#6C5A55]">12,400+ happy customers</span>
+                <span className="text-[#6C5A55]">{t.hero.happyCustomers}</span>
               </div>
             </div>
           </div>
@@ -141,8 +148,8 @@ export default function HomePage({
                 <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
               <div className="text-[11px] sm:text-xs">
-                <p className="font-bold leading-tight">Same Day Delivery</p>
-                <p className="text-[#6C5A55] hidden sm:block">Chilled van dispatch</p>
+                <p className="font-bold leading-tight">{t.hero.sameDay}</p>
+                <p className="text-[#6C5A55] hidden sm:block">{t.hero.chilledVan}</p>
               </div>
             </div>
 
@@ -154,8 +161,8 @@ export default function HomePage({
                 <Leaf className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </span>
               <div className="text-[11px] sm:text-xs">
-                <p className="font-bold leading-tight">100% Natural</p>
-                <p className="text-[#D3C3B8] hidden sm:block">Zero artificial glaze</p>
+                <p className="font-bold leading-tight">{t.hero.natural}</p>
+                <p className="text-[#D3C3B8] hidden sm:block">{t.hero.zeroGlaze}</p>
               </div>
             </div>
           </div>
@@ -165,22 +172,20 @@ export default function HomePage({
       {/* 2. Trust & Value Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-12 relative z-10">
         <div className="bg-white rounded-3xl shadow-warm border border-[var(--bg-tint)] p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {[
-            { icon: Leaf, title: 'Fresh Ingredients', desc: 'Organic butter & berries' },
-            { icon: Award, title: 'Baked Daily', desc: 'Small-batch ovens' },
-            { icon: Truck, title: 'Scheduled Delivery', desc: 'Exact 15-min slots' },
-            { icon: ShieldCheck, title: 'Secure Payments', desc: 'Protected checkout' },
-          ].map((item, i) => (
-            <div key={i} className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2.5 sm:gap-3.5">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[var(--bg-tint)] text-[var(--primary)] flex items-center justify-center shrink-0">
-                <item.icon className="w-5 h-5" />
+          {t.trust.map((item, i) => {
+            const Icon = trustIcons[i];
+            return (
+              <div key={i} className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-2.5 sm:gap-3.5">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[var(--bg-tint)] text-[var(--primary)] flex items-center justify-center shrink-0">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-xs sm:text-sm">{item.title}</h3>
+                  <p className="text-[11px] sm:text-xs text-[#6C5A55]">{item.desc}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-semibold text-xs sm:text-sm">{item.title}</h3>
-                <p className="text-[11px] sm:text-xs text-[#6C5A55]">{item.desc}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -188,14 +193,19 @@ export default function HomePage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Curated Collections</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold">Shop by <span className="italic font-medium">Category</span></h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">
+              {t.sections.categoriesEyebrow}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+              {t.sections.categoriesTitle}{' '}
+              <span className="italic font-medium">{t.sections.categoriesItalic}</span>
+            </h2>
           </div>
           <button
             onClick={() => setSelectedCategory('all')}
             className="self-start sm:self-auto text-sm font-semibold text-[var(--primary)] hover:underline"
           >
-            View all 140+ creations
+            {t.sections.viewAll}
           </button>
         </div>
 
@@ -214,7 +224,9 @@ export default function HomePage({
                   <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
                 </div>
                 <span className="font-semibold text-xs sm:text-sm leading-tight">{cat.name}</span>
-                <span className="text-[11px] text-[#7D6B65]">{cat.count} items</span>
+                <span className="text-[11px] text-[#7D6B65]">
+                  {cat.count} {t.sections.items}
+                </span>
               </button>
             );
           })}
@@ -225,11 +237,16 @@ export default function HomePage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Customer Favorites</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold">Our <span className="italic font-medium">Bestsellers</span></h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">
+              {t.sections.bestsellersEyebrow}
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+              {t.sections.bestsellersTitle}{' '}
+              <span className="italic font-medium">{t.sections.bestsellersItalic}</span>
+            </h2>
           </div>
           <span className="self-start sm:self-auto text-xs px-3 py-1.5 rounded-full bg-sage text-matcha font-semibold">
-            Showing {filteredProducts.length} fresh creations
+            {fmt(t.sections.showing, { count: filteredProducts.length })}
           </span>
         </div>
 
@@ -284,7 +301,7 @@ export default function HomePage({
                     onClick={() => onAddToCart(product)}
                     className="btn-shimmer inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-xs font-semibold transition"
                   >
-                    <ShoppingCart className="w-3.5 h-3.5" /> Add
+                    <ShoppingCart className="w-3.5 h-3.5" /> {t.sections.add}
                   </button>
                 </div>
               </article>
@@ -323,7 +340,7 @@ export default function HomePage({
                     }
                     className="btn-shimmer px-5 py-2.5 rounded-full bg-caramel hover:bg-[#B88049] text-roast text-xs font-bold transition"
                   >
-                    Claim Combo
+                    {t.sections.claimCombo}
                   </button>
                 </div>
               </div>
@@ -335,8 +352,13 @@ export default function HomePage({
       {/* 6. Trending Styles Row (Horizontal Swipe on Mobile) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6 sm:mb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Most Requested</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold">Trending <span className="italic font-medium">Aesthetics</span></h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">
+            {t.sections.trendingEyebrow}
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+            {t.sections.trendingTitle}{' '}
+            <span className="italic font-medium">{t.sections.trendingItalic}</span>
+          </h2>
         </div>
         <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-4">
           {TRENDING_STYLES.map((style, i) => (
@@ -361,38 +383,40 @@ export default function HomePage({
             </div>
           </div>
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">Baked with Passion</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)]">
+              {t.sections.storyEyebrow}
+            </p>
             <h2 className="font-serif text-3xl sm:text-5xl font-bold leading-tight">
-              Making Life Sweeter, One <span className="italic font-medium text-[var(--primary)]">Layer</span> at a Time
+              {t.sections.storyTitleStart}{' '}
+              <span className="italic font-medium text-[var(--primary)]">{t.sections.storyItalic}</span>{' '}
+              {t.sections.storyTitleEnd}
             </h2>
             <p className="text-sm sm:text-base text-[#5C4B46] leading-relaxed">
-              Sweets City began as a boutique pastry studio and evolved into a complete digital storefront and SaaS platform—empowering bakeries to showcase craftsmanship, automate custom quotes, and deliver chilled perfection on time.
+              {t.sections.storyDesc}
             </p>
 
             <div className="grid grid-cols-3 gap-2.5 sm:gap-4 py-2 sm:py-4">
-              {[
-                { num: '12+', label: 'Years Crafting' },
-                { num: '12k+', label: 'Happy Clients' },
-                { num: '140+', label: 'Varieties' },
-              ].map((stat, i) => (
+              {kpiNums.map((num, i) => (
                 <div key={i} className="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-[var(--bg-tint)] text-center">
-                  <div className="font-serif text-xl sm:text-3xl font-bold text-[var(--primary)]">{stat.num}</div>
-                  <div className="text-[11px] sm:text-xs text-[#6C5A55] mt-1">{stat.label}</div>
+                  <div className="font-serif text-xl sm:text-3xl font-bold text-[var(--primary)]">{num}</div>
+                  <div className="text-[11px] sm:text-xs text-[#6C5A55] mt-1">{t.sections.kpis[i]}</div>
                 </div>
               ))}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              {[
-                { step: '01', title: 'Choose Cake', icon: Sparkles },
-                { step: '02', title: 'Pick Date & Time', icon: CalendarClock },
-                { step: '03', title: 'Delivered Fresh', icon: Truck },
-              ].map((s, i) => (
-                <div key={i} className="flex items-center gap-3 bg-white/80 rounded-2xl p-3.5 border border-white">
-                  <span className="font-serif font-bold text-lg text-[var(--primary)]">{s.step}</span>
-                  <span className="text-sm font-semibold">{s.title}</span>
-                </div>
-              ))}
+              {t.sections.steps.map((title, i) => {
+                const Icon = stepIcons[i];
+                return (
+                  <div key={i} className="flex items-center gap-3 bg-white/80 rounded-2xl p-3.5 border border-white">
+                    <span className="font-serif font-bold text-lg text-[var(--primary)]">0{i + 1}</span>
+                    <span className="text-sm font-semibold flex items-center gap-1.5">
+                      <Icon className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+                      {title}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -408,7 +432,7 @@ export default function HomePage({
             >
               <Palette className="w-6 h-6 sm:w-7 sm:h-7 text-[var(--wine)]/70 mb-2" />
               <p className="font-serif italic text-lg sm:text-xl font-semibold text-[var(--wine)] leading-tight">
-                “{topperText || 'Your Message'}”
+                “{topperText || t.sections.pipedPlaceholder}”
               </p>
               <p className="text-[11px] sm:text-xs mt-2 text-[var(--wine)]/80 font-medium">
                 {cakeSize} • {cakeFlavor}
@@ -416,20 +440,25 @@ export default function HomePage({
               <p className="text-[11px] text-[var(--wine)]/70">{cakeFilling}</p>
             </div>
             <div className="mt-5 text-center">
-              <span className="text-xs uppercase tracking-widest text-[#8B7872]">Estimated Price</span>
+              <span className="text-xs uppercase tracking-widest text-[#8B7872]">{t.sections.estimatedPrice}</span>
               <p className="font-serif text-3xl sm:text-4xl font-bold text-[var(--primary)]">${customPrice}</p>
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Bespoke Studio</p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold">Build Your <span className="italic font-medium">Custom Cake</span></h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">
+                {t.sections.builderEyebrow}
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+                {t.sections.builderTitle}{' '}
+                <span className="italic font-medium">{t.sections.builderItalic}</span>
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold block mb-1.5">Size</label>
+                <label className="text-xs font-semibold block mb-1.5">{t.sections.size}</label>
                 <select
                   value={cakeSize}
                   onChange={(e) => setCakeSize(e.target.value)}
@@ -441,7 +470,7 @@ export default function HomePage({
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold block mb-1.5">Sponge Flavor</label>
+                <label className="text-xs font-semibold block mb-1.5">{t.sections.flavor}</label>
                 <select
                   value={cakeFlavor}
                   onChange={(e) => setCakeFlavor(e.target.value)}
@@ -453,7 +482,7 @@ export default function HomePage({
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold block mb-1.5">Signature Filling</label>
+                <label className="text-xs font-semibold block mb-1.5">{t.sections.filling}</label>
                 <select
                   value={cakeFilling}
                   onChange={(e) => setCakeFilling(e.target.value)}
@@ -465,20 +494,20 @@ export default function HomePage({
                 </select>
               </div>
               <div>
-                <label className="text-xs font-semibold block mb-1.5">Piped Message</label>
+                <label className="text-xs font-semibold block mb-1.5">{t.sections.pipedMessage}</label>
                 <input
                   type="text"
                   maxLength={28}
                   value={topperText}
                   onChange={(e) => setTopperText(e.target.value)}
-                  placeholder="Happy Birthday!"
+                  placeholder={t.sections.pipedPlaceholder}
                   className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold block mb-2">Frosting Palette</label>
+              <label className="text-xs font-semibold block mb-2">{t.sections.frostingPalette}</label>
               <div className="flex flex-wrap items-center gap-3">
                 {[
                   { hex: '#FBE8EA', label: 'Blush Rose' },
@@ -505,7 +534,7 @@ export default function HomePage({
               onClick={handleAddCustomCake}
               className="btn-shimmer w-full sm:w-auto px-8 py-3.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold shadow-roseGlow transition"
             >
-              Add Custom Creation (${customPrice})
+              {t.sections.addCustom} (${customPrice})
             </button>
           </div>
         </div>
@@ -514,27 +543,32 @@ export default function HomePage({
       {/* 9. Social Proof Testimonials */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Sweet Words</p>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold">Loved by <span className="italic font-medium">Thousands</span></h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">
+            {t.sections.testimonialsEyebrow}
+          </p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold">
+            {t.sections.testimonialsTitle}{' '}
+            <span className="italic font-medium">{t.sections.testimonialsItalic}</span>
+          </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div key={t.id} className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] flex flex-col justify-between">
+          {TESTIMONIALS.map((item) => (
+            <div key={item.id} className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] flex flex-col justify-between">
               <div>
                 <div className="flex gap-1 mb-4">
-                  {[...Array(t.rating)].map((_, i) => (
+                  {[...Array(item.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-caramel text-caramel" />
                   ))}
                 </div>
-                <p className="text-sm text-[#4F403B] leading-relaxed mb-6">“{t.quote}”</p>
+                <p className="text-sm text-[#4F403B] leading-relaxed mb-6">“{item.quote}”</p>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-[var(--bg-tint)] text-[var(--wine)] font-bold text-xs flex items-center justify-center">
-                  {t.avatar}
+                  {item.avatar}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-sm">{t.name}</h4>
-                  <p className="text-xs text-[#8B7872]">{t.role}</p>
+                  <h4 className="font-semibold text-sm">{item.name}</h4>
+                  <p className="text-xs text-[#8B7872]">{item.role}</p>
                 </div>
               </div>
             </div>
@@ -546,14 +580,15 @@ export default function HomePage({
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[var(--bg-tint)] rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-12 text-center shadow-warm border border-white">
           <h2 className="font-serif text-2xl sm:text-4xl font-bold mb-2">
-            Craving Something <span className="italic font-medium text-[var(--primary)]">Sweet?</span>
+            {t.sections.newsletterTitle}{' '}
+            <span className="italic font-medium text-[var(--primary)]">{t.sections.newsletterItalic}</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#6C5A55] max-w-md mx-auto mb-6">
-            Join the Sweets City club for early seasonal drops and an instant 15% off coupon.
+            {t.sections.newsletterDesc}
           </p>
           {subscribed ? (
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-matcha text-sm font-semibold">
-              <Check className="w-4 h-4" /> Welcome! Check your inbox for code SWEET15.
+              <Check className="w-4 h-4" /> {t.sections.newsletterSuccess}
             </div>
           ) : (
             <form
@@ -568,14 +603,14 @@ export default function HomePage({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder={t.sections.newsletterPlaceholder}
                 className="flex-1 px-5 py-3 rounded-full bg-white border border-white shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/40"
               />
               <button
                 type="submit"
                 className="btn-shimmer px-7 py-3 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow transition"
               >
-                Subscribe
+                {t.sections.subscribe}
               </button>
             </form>
           )}
