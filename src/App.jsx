@@ -111,7 +111,7 @@ export default function App() {
     setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col overflow-x-clip">
       <Header
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -120,13 +120,20 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
         theme={theme}
         onCycleTheme={handleCycleTheme}
+        onSetTheme={setTheme}
       />
 
       {/* Search Overlay */}
       {searchOpen && (
-        <div className="fixed inset-0 z-50 bg-roast/40 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
-          <div className="w-full max-w-lg bg-white rounded-3xl p-4 shadow-2xl border border-[var(--bg-tint)] flex items-center gap-3">
-            <Search className="w-5 h-5 text-[var(--primary)]" />
+        <div
+          className="fixed inset-0 z-50 bg-roast/40 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg bg-white rounded-3xl p-4 shadow-2xl border border-[var(--bg-tint)] flex items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Search className="w-5 h-5 text-[var(--primary)] shrink-0" />
             <input
               autoFocus
               value={searchQuery}
@@ -135,9 +142,9 @@ export default function App() {
                 if (activePage !== 'home') setActivePage('home');
               }}
               placeholder="Search cakes, flavors, macarons..."
-              className="flex-1 text-sm focus:outline-none"
+              className="flex-1 text-sm focus:outline-none min-w-0"
             />
-            <button onClick={() => setSearchOpen(false)} className="p-1.5 rounded-full hover:bg-[var(--bg-tint)]">
+            <button onClick={() => setSearchOpen(false)} className="p-2 rounded-full hover:bg-[var(--bg-tint)] shrink-0">
               <X className="w-4 h-4" />
             </button>
           </div>
