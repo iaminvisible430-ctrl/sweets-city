@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Minus, Plus, ShoppingBag, Tag, Trash2, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function CartDrawer({
   isOpen,
@@ -11,6 +12,7 @@ export default function CartDrawer({
   onApplyPromo,
   onCheckout,
 }) {
+  const { t } = useLanguage();
   const [code, setCode] = useState('');
   if (!isOpen) return null;
 
@@ -26,7 +28,7 @@ export default function CartDrawer({
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 border-b border-[var(--bg-tint)]">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-[var(--primary)]" />
-            <h3 className="font-serif text-xl font-semibold">Your Cake Box</h3>
+            <h3 className="font-serif text-xl font-semibold">{t.cart.title}</h3>
             <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--bg-tint)] font-semibold">
               {cart.reduce((s, i) => s + i.qty, 0)}
             </span>
@@ -42,8 +44,8 @@ export default function CartDrawer({
               <div className="w-16 h-16 rounded-full bg-[var(--bg-tint)] mx-auto flex items-center justify-center mb-4">
                 <ShoppingBag className="w-7 h-7 text-[var(--primary)]" />
               </div>
-              <p className="font-serif text-lg mb-1">Your cake box is empty</p>
-              <p className="text-sm text-[#6C5A55]">Add a signature creation or build a custom cake to get started.</p>
+              <p className="font-serif text-lg mb-1">{t.cart.emptyTitle}</p>
+              <p className="text-sm text-[#6C5A55]">{t.cart.emptyDesc}</p>
             </div>
           ) : (
             cart.map((item) => (
@@ -104,7 +106,7 @@ export default function CartDrawer({
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="Promo code (SWEET20)"
+                placeholder={t.cart.promoPlaceholder}
                 className="w-full pl-9 pr-3 py-2.5 text-sm rounded-full border border-[var(--bg-tint)] bg-[var(--bg-canvas)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/30"
               />
             </div>
@@ -112,27 +114,27 @@ export default function CartDrawer({
               onClick={() => onApplyPromo(code.trim().toUpperCase())}
               className="px-4 py-2.5 rounded-full border border-[var(--primary)] text-[var(--primary)] text-xs font-semibold hover:bg-[var(--bg-tint)] transition"
             >
-              Apply
+              {t.cart.apply}
             </button>
           </div>
 
           <div className="space-y-1.5 text-sm">
             <div className="flex justify-between text-[#6C5A55]">
-              <span>Subtotal</span>
+              <span>{t.cart.subtotal}</span>
               <span>${subtotal.toFixed(2)}</span>
             </div>
             {promoApplied && (
               <div className="flex justify-between text-matcha font-medium">
-                <span>Promo SWEET20 (20%)</span>
+                <span>{t.cart.promoLabel}</span>
                 <span>-${discount.toFixed(2)}</span>
               </div>
             )}
             <div className="flex justify-between text-[#6C5A55]">
-              <span>Chilled Delivery</span>
-              <span>{delivery === 0 ? 'Free' : `$${delivery.toFixed(2)}`}</span>
+              <span>{t.cart.delivery}</span>
+              <span>{delivery === 0 ? t.cart.free : `$${delivery.toFixed(2)}`}</span>
             </div>
             <div className="flex justify-between text-base font-bold pt-2 border-t border-[var(--bg-tint)]">
-              <span>Total</span>
+              <span>{t.cart.total}</span>
               <span>${total.toFixed(2)}</span>
             </div>
           </div>
@@ -142,7 +144,7 @@ export default function CartDrawer({
             onClick={onCheckout}
             className="btn-shimmer w-full py-3.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] disabled:opacity-40 text-white font-semibold shadow-roseGlow transition"
           >
-            Proceed to Order &amp; Delivery
+            {t.cart.proceed}
           </button>
         </div>
       </aside>
