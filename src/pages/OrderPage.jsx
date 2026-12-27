@@ -41,20 +41,20 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="mb-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="mb-8 sm:mb-10">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary)] mb-1">Checkout</p>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold">
           Schedule Your <span className="italic font-medium text-[var(--primary)]">Sweet Delivery</span>
         </h1>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-6">
+      <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
           {/* Fulfillment Toggle */}
-          <div className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
             <h3 className="font-serif text-xl font-bold">1. Fulfillment Method</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 { id: 'delivery', label: 'Chilled Delivery', desc: 'Right to your doorstep', icon: Truck },
                 { id: 'pickup', label: 'Patisserie Pickup', desc: 'Ready in 2 hours', icon: Store },
@@ -80,7 +80,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
           </div>
 
           {/* Date & Time Slot */}
-          <div className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
             <h3 className="font-serif text-xl font-bold flex items-center gap-2">
               <Calendar className="w-5 h-5 text-[var(--primary)]" /> 2. Date &amp; Time Slot
             </h3>
@@ -91,7 +91,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
                 />
               </div>
               <div>
@@ -99,7 +99,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
                 <select
                   value={slot}
                   onChange={(e) => setSlot(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
                 >
                   <option>10:00 AM – 12:00 PM</option>
                   <option>2:00 PM – 4:00 PM</option>
@@ -111,7 +111,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
           </div>
 
           {/* Recipient Details */}
-          <div className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
             <h3 className="font-serif text-xl font-bold flex items-center gap-2">
               <MapPin className="w-5 h-5 text-[var(--primary)]" /> 3. Recipient Details
             </h3>
@@ -121,14 +121,14 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
                 placeholder="Full Name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
               />
               <input
                 required
                 placeholder="Phone Number"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
               />
             </div>
             {fulfillment === 'delivery' && (
@@ -137,7 +137,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
                 placeholder="Full Street Address & Apartment"
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
               />
             )}
             <textarea
@@ -145,12 +145,12 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
               placeholder="Optional gift card note or cake inscription instructions..."
               value={form.giftNote}
               onChange={(e) => setForm({ ...form, giftNote: e.target.value })}
-              className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-3.5 py-3 text-sm"
             />
           </div>
 
           {/* Payment Method */}
-          <div className="bg-white rounded-3xl p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warm border border-[var(--bg-tint)] space-y-4">
             <h3 className="font-serif text-xl font-bold flex items-center gap-2">
               <CreditCard className="w-5 h-5 text-[var(--primary)]" /> 4. Payment
             </h3>
@@ -179,7 +179,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
 
         {/* Summary Card */}
         <div className="lg:col-span-5">
-          <div className="bg-white rounded-3xl p-6 shadow-warmLg border border-[var(--bg-tint)] sticky top-28 space-y-5">
+          <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-warmLg border border-[var(--bg-tint)] lg:sticky lg:top-28 space-y-5">
             <h3 className="font-serif text-xl font-bold">Order Summary</h3>
             {cart.length === 0 ? (
               <p className="text-sm text-[#6C5A55] py-6">Your box is empty—add a cake from the storefront to complete checkout.</p>
@@ -187,7 +187,7 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
               <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
                 {cart.map((item) => (
                   <div key={item.id} className="flex items-center gap-3">
-                    <img src={item.image} alt={item.name} className="w-14 h-14 rounded-xl object-cover" />
+                    <img src={item.image} alt={item.name} className="w-14 h-14 rounded-xl object-cover shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{item.name}</p>
                       <p className="text-xs text-[#7D6B65]">Qty {item.qty}</p>
@@ -203,12 +203,12 @@ export default function OrderPage({ cart, promoApplied, onApplyPromo, onComplete
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value)}
                 placeholder="Code: SWEET20"
-                className="flex-1 rounded-full border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-4 py-2 text-xs"
+                className="flex-1 min-w-0 rounded-full border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs"
               />
               <button
                 type="button"
                 onClick={() => onApplyPromo(promoInput.trim().toUpperCase())}
-                className="px-4 py-2 rounded-full border border-[var(--primary)] text-[var(--primary)] text-xs font-semibold hover:bg-[var(--bg-tint)]"
+                className="px-4 py-2.5 rounded-full border border-[var(--primary)] text-[var(--primary)] text-xs font-semibold hover:bg-[var(--bg-tint)] shrink-0"
               >
                 Apply
               </button>
