@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Palette, Sparkles, Store, User } from 'lucide-react';
 import { THEME_PALETTES } from '../data/mockData';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
+  const { t, fmt } = useLanguage();
   const [step, setStep] = useState(1);
   const [role, setRole] = useState('owner');
   const [storeName, setStoreName] = useState('Sweets City Atelier');
@@ -19,13 +21,16 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="text-center mb-10">
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--bg-tint)] text-[var(--primary)] text-xs font-semibold mb-3">
-          <Sparkles className="w-3.5 h-3.5" /> Interactive Onboarding
+          <Sparkles className="w-3.5 h-3.5" /> {t.onboarding.badge}
         </span>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold">
-          Welcome to <span className="italic font-medium text-[var(--primary)]">Sweets City</span>
+          {t.onboarding.welcome}{' '}
+          <span className="italic font-medium text-[var(--primary)]">
+            {t.brand.first} {t.brand.second}
+          </span>
         </h1>
         <p className="text-sm text-[#6C5A55] mt-2">
-          Personalize your patisserie storefront or celebration profile in 3 quick steps.
+          {t.onboarding.subtitle}
         </p>
       </div>
 
@@ -48,20 +53,20 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
       <div className="bg-white rounded-[2rem] p-6 sm:p-10 shadow-warmLg border border-[var(--bg-tint)] space-y-8">
         {step === 1 && (
           <div className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold">Step 1: Choose your experience</h2>
+            <h2 className="font-serif text-2xl font-bold">{t.onboarding.step1}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
                   id: 'owner',
                   icon: Store,
-                  title: 'Bakery Owner (SaaS)',
-                  desc: 'Manage menus, custom cake quotes, delivery slots & analytics.',
+                  title: t.onboarding.ownerTitle,
+                  desc: t.onboarding.ownerDesc,
                 },
                 {
                   id: 'customer',
                   icon: User,
-                  title: 'Celebration Customer',
-                  desc: 'Save favorite flavors, reminders & build custom event cakes.',
+                  title: t.onboarding.customerTitle,
+                  desc: t.onboarding.customerDesc,
                 },
               ].map((item) => (
                 <button
@@ -83,13 +88,13 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
               <input
                 value={storeName}
                 onChange={(e) => setStoreName(e.target.value)}
-                placeholder={role === 'owner' ? 'Your Bakery Name' : 'Your Full Name'}
+                placeholder={role === 'owner' ? t.onboarding.bakeryPlaceholder : t.onboarding.namePlaceholder}
                 className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-4 py-3 text-sm"
               />
               <input
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                placeholder="City / Delivery Area"
+                placeholder={t.onboarding.cityPlaceholder}
                 className="rounded-xl border border-[var(--bg-tint)] bg-[var(--bg-canvas)] px-4 py-3 text-sm"
               />
             </div>
@@ -99,7 +104,7 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
         {step === 2 && (
           <div className="space-y-6">
             <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-              <Palette className="w-5 h-5 text-[var(--primary)]" /> Step 2: Select your visual palette
+              <Palette className="w-5 h-5 text-[var(--primary)]" /> {t.onboarding.step2}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {THEME_PALETTES.map((p) => (
@@ -131,7 +136,7 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
 
         {step === 3 && (
           <div className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold">Step 3: Activate your modules</h2>
+            <h2 className="font-serif text-2xl font-bold">{t.onboarding.step3}</h2>
             <div className="flex flex-wrap gap-3">
               {[
                 'Same-Day Delivery',
@@ -158,7 +163,8 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
               })}
             </div>
             <div className="rounded-2xl p-5 bg-sage/60 text-matcha text-sm">
-              <strong>All set for {storeName} ({city})!</strong> Your <strong>{theme}</strong> palette is live with {prefs.length} active modules.
+              <strong>{fmt(t.onboarding.allSet, { store: storeName, city })}</strong>{' '}
+              {fmt(t.onboarding.paletteLive, { theme, count: prefs.length })}
             </div>
           </div>
         )}
@@ -169,7 +175,7 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
             onClick={() => setStep(step - 1)}
             className="px-5 py-2.5 rounded-full border border-[var(--bg-tint)] text-sm font-medium disabled:opacity-40"
           >
-            Back
+            {t.onboarding.back}
           </button>
 
           {step < 3 ? (
@@ -177,14 +183,14 @@ export default function OnboardingPage({ theme, onSetTheme, onNavigate }) {
               onClick={() => setStep(step + 1)}
               className="btn-shimmer inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow"
             >
-              Continue <ArrowRight className="w-4 h-4" />
+              {t.onboarding.continue} <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
             <button
               onClick={() => onNavigate(role === 'owner' ? 'admin' : 'home')}
               className="btn-shimmer inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow"
             >
-              Launch {role === 'owner' ? 'Admin Panel' : 'Storefront'} <ArrowRight className="w-4 h-4" />
+              {role === 'owner' ? t.onboarding.launchAdmin : t.onboarding.launchStore} <ArrowRight className="w-4 h-4" />
             </button>
           )}
         </div>
