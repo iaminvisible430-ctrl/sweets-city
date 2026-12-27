@@ -1,7 +1,9 @@
 import React from 'react';
 import { CheckCircle2, Clock, Printer, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function PurchaseCompletePage({ order, onNavigate }) {
+  const { t } = useLanguage();
   const safeOrder = order || {
     id: 'SC-4829',
     customer: 'Guest Customer',
@@ -12,12 +14,13 @@ export default function PurchaseCompletePage({ order, onNavigate }) {
     total: 0,
   };
 
-  const timeline = [
-    { title: 'Order Confirmed', desc: 'Received by patisserie desk', icon: CheckCircle2, active: true },
-    { title: 'Baking & Piping', desc: 'Fresh layers in progress', icon: Sparkles, active: true },
-    { title: 'Chilled Quality Check', desc: 'Final photo & temp scan', icon: Clock, active: false },
-    { title: 'Out for Delivery', desc: `${safeOrder.date}, ${safeOrder.slot}`, icon: Truck, active: false },
-  ];
+  const timelineIcons = [CheckCircle2, Sparkles, Clock, Truck];
+  const timeline = t.complete.timeline.map((step, i) => ({
+    title: step.title,
+    desc: step.desc || `${safeOrder.date}, ${safeOrder.slot}`,
+    icon: timelineIcons[i],
+    active: i < 2,
+  }));
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -27,12 +30,14 @@ export default function PurchaseCompletePage({ order, onNavigate }) {
         </div>
 
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-matcha mb-1">Purchase Complete</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-matcha mb-1">{t.complete.eyebrow}</p>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold">
-            Thank you, <span className="italic font-medium text-[var(--primary)]">{safeOrder.customer}</span>!
+            {t.complete.thankYou}{' '}
+            <span className="italic font-medium text-[var(--primary)]">{safeOrder.customer}</span>!
           </h1>
           <p className="text-sm text-[#6C5A55] mt-2">
-            Order <strong>#{safeOrder.id}</strong> is confirmed and scheduled for <strong>{safeOrder.date}</strong> ({safeOrder.slot}).
+            {t.complete.confirmedPrefix} <strong>#{safeOrder.id}</strong> {t.complete.confirmedMiddle}{' '}
+            <strong>{safeOrder.date}</strong> ({safeOrder.slot}).
           </p>
         </div>
 
@@ -55,7 +60,7 @@ export default function PurchaseCompletePage({ order, onNavigate }) {
         {/* Receipt Summary */}
         <div className="bg-[var(--bg-canvas)] rounded-2xl p-5 text-left border border-[var(--bg-tint)] space-y-2.5">
           <div className="flex justify-between text-xs font-semibold uppercase tracking-wider text-[#8B7872] pb-2 border-b border-[var(--bg-tint)]">
-            <span>Receipt Summary</span>
+            <span>{t.complete.receipt}</span>
             <span>#{safeOrder.id}</span>
           </div>
           {safeOrder.items.map((item) => (
@@ -65,7 +70,7 @@ export default function PurchaseCompletePage({ order, onNavigate }) {
             </div>
           ))}
           <div className="flex justify-between text-base font-bold pt-2 border-t border-[var(--bg-tint)]">
-            <span>Total Paid</span>
+            <span>{t.complete.totalPaid}</span>
             <span className="text-[var(--primary)]">${safeOrder.total.toFixed(2)}</span>
           </div>
         </div>
@@ -75,13 +80,13 @@ export default function PurchaseCompletePage({ order, onNavigate }) {
             onClick={() => window.print()}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--bg-tint)] text-sm font-semibold hover:bg-[var(--bg-canvas)]"
           >
-            <Printer className="w-4 h-4" /> Print Receipt
+            <Printer className="w-4 h-4" /> {t.complete.print}
           </button>
           <button
             onClick={() => onNavigate('home')}
             className="btn-shimmer inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold shadow-roseGlow"
           >
-            <ShoppingBag className="w-4 h-4" /> Back to Sweets City
+            <ShoppingBag className="w-4 h-4" /> {t.complete.backHome}
           </button>
         </div>
       </div>
